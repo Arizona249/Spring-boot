@@ -1,0 +1,159 @@
+:root{
+    --inputValid:#34c759;
+    --inputInvalid:#ff3b3e;
+    --errorMessageColor:#ff3b3e6c;
+    --successMessageColor:#34c759;
+    --inputWarning:#ffc107;
+    --testingborder:2px solid black;
+    --transition: all .3s ease;
+}
+*{
+    margin: 0;
+    /* padding: 0; */
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body{
+    display: grid;
+    place-items: center;
+    min-height: 90dvh;   
+    background-color: white;
+}
+.form-container{
+    /* border:var(--testingborder); */
+    padding: 1rem;
+    box-shadow: 0 0 10px #cfcdcd;
+    border-radius: 12px;
+}
+.form-container form{
+    padding:10px;
+    /* border: var(--testingborder); */
+    display: flex;
+    flex-direction: column;
+    gap: .82rem;
+    width: 350px;
+    aspect-ratio: 1;
+
+}
+form h1{
+    text-align: center;
+}
+@layer error{
+    form p.error-message{
+        background-color: var(--errorMessageColor);
+        text-align: center;
+        box-shadow: inset 0 0 20px 10px var(--errorMessageColor),  0 0 20px var(--errorMessageColor);
+        color: white;
+        display: none;
+        opacity: 0;
+        padding: 5px;
+        transform: translateY(-100%);
+        transition: var(--transition);
+        height: 28px;
+    }
+
+}
+.showErrorMessage{
+    display: block;
+    opacity: 1;
+    transform: translate(0);
+    padding: 5px;
+    @starting-style{
+        opacity: 0;
+        transform: translateY(-17px);
+    }
+}
+form .container{
+    /* border: var(--testingborder); */
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    /* padding: 1rem; */
+    color: black;
+    height: 57px;
+}
+.container input{
+    padding: 8px;
+    border-radius: 3px;
+    border-width: 1px;
+    outline: none;
+    transition: var(--transition);
+    font-size: 14px;
+}
+.container .warning{
+    font-size: small;
+    color: var(--inputInvalid);
+    display: none;
+    transition: var(--transition);
+    transform: translateY(-5px);
+    /* scale: 0; */
+    opacity: 0;
+    transition-behavior: allow-discrete;
+
+}
+.btn_container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.btn{
+    width: 100%;
+    padding: 12px 16px;
+    text-decoration: none;
+    background-color: #000000;
+    display: grid;
+    place-items: center;
+    font-size: medium;
+    color: rgb(255, 255, 255);
+    border: none;
+    transition: var(--transition);
+    cursor: pointer;
+}
+/* button.btn{
+    background-color: #00000022;
+    color: #2b2a2aea;
+    pointer-events: none;
+
+} */
+a.btn{
+    /* border: 2px solid black; */
+    color: black;
+    background-color: #1e1e1e30;
+    position: relative;
+}
+a.btn::before{
+    content: "OR";
+    position: absolute;
+    bottom: 106%;
+    /* box-shadow: 0 0 10px rgb(255, 0, 0); */
+    z-index: 3;
+    color: rgba(0, 0, 0, 0.235);
+    background-color: white;
+    font-size: small;
+    pointer-events: none;
+}
+
+.container input:valid{
+    border: 2px solid var(--inputValid);
+}
+.container input:user-invalid{
+   border:2px solid var(--inputInvalid); 
+}
+.container input:invalid:focus{
+    border:2px  solid var(--inputWarning);
+}
+.container input:user-invalid:not(:focus) + p{
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+    @starting-style{
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
+.container:has(:invalid) ~ .btn_container > button{
+    background-color: #00000023;
+    color: #2b2a2a3c;
+    pointer-events: none;
+}
